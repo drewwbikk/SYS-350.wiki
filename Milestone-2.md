@@ -1,4 +1,30 @@
-# AD-350
+## Add Server 19 and VCSA ISOs to datastore2
+
+To do this most efficiently, using mgmt01, we will ssh into superX and wget the files directly from the web server into the SSD datastore. To start, edit the hosts file and add your superX IP:
+
+![/etc/hosts with superX added](https://user-images.githubusercontent.com/70914096/151888315-6fb68b7c-cd0d-44a8-a302-b2a09cacb011.png)
+
+Then, navigate to superX on mgmt01 and under the Host -> Manage -> Services Tab.
+
+Enable TSM-SSH by selecting it and clicking "Start."
+
+![enable ssh on esxi](https://user-images.githubusercontent.com/70914096/151888835-372e9f6c-6b74-4c8a-9b59-54d20fa4d947.png)
+
+Then, SSH into superX.
+
+![ssh from mgmt01 into superX](https://user-images.githubusercontent.com/70914096/151888900-951ca227-e469-4cc1-b638-719ef201a040.png)
+
+CD to `/vmfs/volumes/datastore2-superX/`. When you do that, you'll see it's actually a mapped location.
+
+![cd](https://user-images.githubusercontent.com/70914096/151889042-dbb9861a-68e4-4755-8cc5-5601bb56c50d.png)
+
+Use wget to pull the two ISOs you need into the datastore. 
+
+![VCSA wget](https://user-images.githubusercontent.com/70914096/151889153-8e32d000-b5a8-4f32-a4ff-084d3be71bdd.png)
+
+![SRV 2019 wget](https://user-images.githubusercontent.com/70914096/151889200-c4eedd74-c840-40eb-b54f-23a799c031df.png)
+
+## AD-350
 
 [Configure ADDS](https://github.com/drewwbikk/SYS265/wiki/Initial-Environment-Setup#configure-adds-on-ad01)
 
