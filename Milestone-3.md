@@ -123,3 +123,9 @@ Create a new VM for CentOS (ISO is on web server); convert it to a template; and
 ![centos clone](https://user-images.githubusercontent.com/70914096/152018105-5db1e253-d376-457a-8044-f3e0c53e2363.png)
 
 ![centos powered on](https://user-images.githubusercontent.com/70914096/152018545-d37f0efc-c3f6-4ac6-8fc2-2917c4b05e3c.png)
+
+## Folders
+
+You can create a folder structure in vSphere to help organize your systems and templates. Use VM and Template Folder. See below for reference:
+
+![vsphere folders](https://user-images.githubusercontent.com/70914096/152019535-433f615b-38a9-4b72-9932-a2610b7339a7.png)
