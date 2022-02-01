@@ -124,3 +124,74 @@ The DHCP server can be tested using the following commands. Restart the dhcpserv
 ![dhcp](https://user-images.githubusercontent.com/70914096/151903847-dfc12e38-2c01-4b48-8059-a7fbbc2f1a21.png)
 
 ## vCenter
+
+### Prerequisites:
+
+mgmt01 MUST be able to talk to the domain. Change the IP settings to make 10.0.17.4 the DNS server, and yourname.local as a search domain. 
+
+mgmt01 MUST be able to connect to the internet. 
+
+Ensure that vcenter.yourname.local is in the DNS record.
+
+Set the time server for ad350-yourname to pool.ntp.org using the following commands:
+
+```powershell
+net stop w32time
+w32tm /config /syncfromflags:manual /manualpeerlist:0.pool.ntp.org
+w32tm /config /reliable:yes
+net start w32time
+```
+
+Set the time pool on ESXi to pool.ntp.org as well in Host -> Manage -> System -> Time & date -> Edit NTP Settings. Start the NTP service as well.
+
+### Installing vCenter
+
+Mount the ISO from the CDROM using `sudo mount /dev/cdrom /mnt`
+
+In the mnt directory, perform the following commands:
+
+```
+cd vcsa-ui-installer/lin64/
+./installer
+```
+
+This will open up a GUI installer. 
+
+![installer 0](https://user-images.githubusercontent.com/70914096/151907000-b4134900-d953-4313-8b5d-220263b6d90c.png)
+
+Select Install. Click Next, and accept the EULA and click Next again.
+
+ESXi host is superX.yourname.local
+
+User name and password is the root user for superX. Next.
+
+![installer 1](https://user-images.githubusercontent.com/70914096/151907148-19c06c35-40f4-4a7e-945b-4d2f56ba8591.png)
+
+Click Yes to the Certificate Warning.
+
+VM name should be called vcenter, and set a complex root password. Next.
+
+![installer 2](https://user-images.githubusercontent.com/70914096/151907248-97823d06-1f51-4ba9-a699-b8258f422ea5.png)
+
+Make the Deployment size "Small." Leave storage size default. Next.
+
+![installer 3](https://user-images.githubusercontent.com/70914096/151907319-2a1f88dc-8960-4e7e-98ce-50862c671039.png)
+
+Select datastore 2 and enable thin disk mode. Next.
+
+![installer 4](https://user-images.githubusercontent.com/70914096/151907416-822f97dc-aab6-43c9-b021-ac5b2c17c2c0.png)
+
+(Leave all else default other than below)
+Network: 350-Internal
+FQDN: vcenter.yourname.local
+IP address: 10.0.17.3
+Prefix length: 24
+Gateway: 10.0.17.2
+DNS Server: 10.0.17.4
+
+Click Next. 
+
+![installer 5](https://user-images.githubusercontent.com/70914096/151907562-c7854f62-0024-4aa8-b834-f80f73447312.png)
+
+Verify Settings and click Finish. It will take some time to install.
+
