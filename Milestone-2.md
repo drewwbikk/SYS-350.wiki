@@ -241,6 +241,8 @@ Then, navigate to the normal vSphere client (It may take some time for this to i
 
 Right-click on vcenter.andrew.local on the sidebar and select New Datacenter. Name it sys350.
 
+### Adding a Host
+
 Right-click on the datacenter and select Add Host (we'll be adding superX). 
 
 Host name is superX.yourname.local.
