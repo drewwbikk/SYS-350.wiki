@@ -137,9 +137,15 @@ Set the time server for ad350-yourname to pool.ntp.org using the following comma
 
 ```powershell
 net stop w32time
-w32tm /config /syncfromflags:manual /manualpeerlist:0.pool.ntp.org
+w32tm /config /syncfromflags:manual /manualpeerlist:pool.ntp.org
 w32tm /config /reliable:yes
 net start w32time
+```
+
+Verify using:
+
+```powershell
+w32tm /query /source
 ```
 
 Set the time pool on ESXi to pool.ntp.org as well in Host -> Manage -> System -> Time & date -> Edit NTP Settings. Start the NTP service as well.
@@ -261,3 +267,46 @@ Assets -> Select your superX host. Click Assign License, and choose the license 
 
 ## SSO Integration
 
+Verify time from ad350-yourname is pulled from pool.ntp.org. 
+
+In vCenter, navigate to Administration -> Single Sign On -> Configuration.
+
+Under Active Directory Domain, click Join AD.
+
+Domain: yourname.local
+
+OU: <leave blank>
+
+Username: your named admin username
+
+Password: your named admin password
+
+Click Join.
+
+![join ad](https://user-images.githubusercontent.com/70914096/151915818-31c21f88-b2b5-47cc-99b1-439d7bde4b2a.png)
+
+Reboot vCenter (this will take some time) using the management interface (5480). Actions -> Reboot -> Yes.
+
+Log back into the vSphere Client. This is what a successful domain join looks like:
+
+![vcenter ad](https://user-images.githubusercontent.com/70914096/151916787-4f33cb3e-fde7-43c4-8439-6ec2a5d4e655.png)
+
+Identity Sources -> Add Identity Source
+
+Identity Source Type: Active Directory (Integrated Windows Authentication)
+
+Domain Name: yourname.local
+
+![new identity source](https://user-images.githubusercontent.com/70914096/151916891-3a61e2a4-a6f8-4ecd-85a6-0e89a018e63a.png)
+
+Click Add. Then, select the identity source and click Set as Default. This makes it so that you don't have to type yourname.local at the end when loging in.
+
+On the sidebar, navigate to Users and Groups -> Groups. Open Administrators, and click Add Members.
+
+Change the domain to yourname.local, and then search for Domain Admins. This will make it so every domain admin on yourname.local is an administrator on vCenter. 
+
+![add group](https://user-images.githubusercontent.com/70914096/151917194-2036e630-cc99-434f-8236-4eb57acd5dde.png)
+
+Now, logout and login as your named domain admin.
+
+![named admin login](https://user-images.githubusercontent.com/70914096/151917333-5b57da9a-44ee-4fd5-8e72-f7556a50c6a8.png)
