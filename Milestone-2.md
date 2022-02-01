@@ -227,5 +227,37 @@ Verify the time is working correctly.
 
 Navigate to Update and Check Updates CD ROM + URL.
 
-Sort by release date and select the latest version (7.0.3.00100). Stage and Install. Now is a good time to update vCenter since there is nothing running on vCenter. For vCenter updates, the release should be equal to or newer than the ESXi hosts that it manages. This update will take a VERY, VERY, VERY long time. 
+Sort by release date and select the latest version (7.0.3.00100). Stage and Install. Now is a good time to update vCenter since there is nothing running on vCenter. For vCenter updates, the release should be equal to or newer than the ESXi hosts that it manages. This update will take a VERY, VERY, VERY long time. The success screen will look like this:
+
+![update vcenter](https://user-images.githubusercontent.com/70914096/151913276-6ea3f6ee-5bc1-4402-99bd-276ccdbbc69d.png)
+
+Then, navigate to the normal vSphere client (It may take some time for this to initialize after the update again), and log in with the administrator@vsphere.local creds.
+
+Right-click on vcenter.andrew.local on the sidebar and select New Datacenter. Name it sys350.
+
+Right-click on the datacenter and select Add Host (we'll be adding superX). 
+
+Host name is superX.yourname.local.
+
+Use the root and password of superX. Click yes to override the certificate. 
+
+Notice the virtual machines populate in the summary. Click Next.
+
+Skip licensing for now.
+
+Disable lockdown mode. Click Next.
+
+VM Location will go in the datacenter we set up.
+
+Click Finish. 
+
+Now to license ESXi and vCenter: Click Manage your licenses. Enter your vCenter license and call it vcenter-sys350. Click Finish.
+
+Assets -> select your instance. Click Assign License, and choose the license we just entered. 
+
+Add a new license; enter vSphere license. Name it superX license. Finish.
+
+Assets -> Select your superX host. Click Assign License, and choose the license we just entered. 
+
+## SSO Integration
 
