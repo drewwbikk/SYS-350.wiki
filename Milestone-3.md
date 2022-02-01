@@ -86,3 +86,37 @@ When done, it should look like this:
 
 ## VM -> Template -> OVA
 
+Create a new Ubuntu 20.04.3 VM (ISO is in the web server).
+
+* Compute: superX
+* Thin provision
+* Networking: SYS-350 Internal
+* Default Settings
+* DHCP Address
+
+Add deployer user and password.
+
+Install open-vm-tools and install perl (if it's not already installed).
+
+Shutdown the VM and disconnect the CD ROM (point to client device). Take a Base snapshot.
+
+### Conversion to a template
+
+Right-click on the powered-off VM and click Template -> Convert to Template.
+
+Then, in the Menu, go to Shortcuts -> Monitoring -> VM Customization Specifications.
+
+Then, use the following customization options:
+
+![vm customizations](https://user-images.githubusercontent.com/70914096/152012390-29b1154a-b8fb-4ef1-8099-641d0a32de23.png)
+
+Now, you can deploy an Ubuntu VM from the template, with the customization options!
+
+The completed task should look like the following:
+
+![ubuntu clone](https://user-images.githubusercontent.com/70914096/152013765-7215bf8f-2056-4179-9795-52b3d76f2c5a.png)
+
+![ubuntu powered on](https://user-images.githubusercontent.com/70914096/152014803-6ccdbc6b-d6df-40c4-a25b-d2dd134c2139.png)
+
+Create a new VM for CentOS (ISO is on web server); convert it to a template; and create VM cusomtizations. Then, deploy the template with a custom IP address. It should look like the following:
+
