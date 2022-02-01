@@ -120,3 +120,6 @@ The completed task should look like the following:
 
 Create a new VM for CentOS (ISO is on web server); convert it to a template; and create VM cusomtizations. Then, deploy the template with a custom IP address. It should look like the following:
 
+![centos clone](https://user-images.githubusercontent.com/70914096/152018105-5db1e253-d376-457a-8044-f3e0c53e2363.png)
+
+![centos powered on](https://user-images.githubusercontent.com/70914096/152018545-d37f0efc-c3f6-4ac6-8fc2-2917c4b05e3c.png)
