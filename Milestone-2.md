@@ -193,5 +193,39 @@ Click Next.
 
 ![installer 5](https://user-images.githubusercontent.com/70914096/151907562-c7854f62-0024-4aa8-b834-f80f73447312.png)
 
-Verify Settings and click Finish. It will take some time to install.
+Verify Settings and click Finish. It will take some time to install. The success message will look like this:
+
+![installer 6](https://user-images.githubusercontent.com/70914096/151908417-6e268c7e-b494-47d0-8a8c-892e28b1d76b.png)
+
+Click Next from the Introduction to Stage 2.
+
+Synchronize time with NTP servers instead of ESXi host, and use pool.ntp.org. Next.
+
+![installer 7](https://user-images.githubusercontent.com/70914096/151908570-590f001b-d72a-4d44-a9f0-39652a0250f1.png)
+
+We're going to create a single sign-on domain.
+
+vsphere.local (default)
+
+Use the same password you used for root earlier. Next.
+
+![installer 8](https://user-images.githubusercontent.com/70914096/151908693-5e40eaea-f210-4298-bdb8-fa42e3fecfac.png)
+
+Uncheck Join CEIP. Next.
+
+Verify settings and click Finish. It will take some time to configure. The success message will look like this: 
+
+![installer 9](https://user-images.githubusercontent.com/70914096/151909609-555e6b8e-5103-4da6-80ff-23ff1858261d.png)
+
+It will automatically redirect you to vCenter. Launch the client and log in with the administrator@vsphere.local credentials. It will bring you to a dashboard similar to:
+
+![landing page](https://user-images.githubusercontent.com/70914096/151909769-59aaa63f-bb43-4688-bf0f-3238befcdb3a.png)
+
+Navigate to the management interface (vcenter.yourname.local:5480) and log in with the root.
+
+Verify the time is working correctly.
+
+Navigate to Update and Check Updates CD ROM + URL.
+
+Sort by release date and select the latest version (7.0.3.00100). Stage and Install. Now is a good time to update vCenter since there is nothing running on vCenter. For vCenter updates, the release should be equal to or newer than the ESXi hosts that it manages. This update will take a VERY, VERY, VERY long time. 
 
