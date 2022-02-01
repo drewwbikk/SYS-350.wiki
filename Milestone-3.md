@@ -78,7 +78,7 @@ Security -> Forged transmits: Accept
 
 ## Adding nested1,2,3 to the sys350 datacenter. 
 
-Power on the new VMs, and follow the documentation [here]((https://github.com/drewwbikk/SYS-350/wiki/Milestone-2#adding-a-host) for each nested host. Instead of skipping licensing this time, select the license for our superX. Our license should (just barely) cover these new nested hosts. 
+Power on the new VMs, and follow the documentation [here](https://github.com/drewwbikk/SYS-350/wiki/Milestone-2#adding-a-host) for each nested host. Instead of skipping licensing this time, select the license for our superX. Our license should (just barely) cover these new nested hosts. 
 
 When done, it should look like this:
 
