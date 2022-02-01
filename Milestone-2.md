@@ -26,6 +26,13 @@ Use wget to pull the two ISOs you need into the datastore.
 
 ## AD-350
 
+Create a new VM called ad350-yourname. Connect it to the VM network for setup. Connect the Windows Server ISO.
+
+Once Windows Server Core 2019 is installed, change the Administrator password, and use the `sconfig` command. Select Option 6 to Download and Install Updates, and search for (A)ll updates. Then, update and repeat until there are no updates left. This will take a considerable amount of time.
+
+SCREENSHOT
+
+
 [Configure ADDS](https://github.com/drewwbikk/SYS265/wiki/Initial-Environment-Setup#configure-adds-on-ad01)
 
 [Add Users to a Domain](https://github.com/drewwbikk/SYS265/wiki/Initial-Environment-Setup#add-initial-users-to-domain)
