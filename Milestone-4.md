@@ -12,3 +12,10 @@ pip3 install pyvim
 ```
 sudo snap install code --classic
 ```
+
+## Setup Github and clone repo
+
+```
+sudo apt install git
+git clone https://github.com/$USER/$REPO.git
+```
