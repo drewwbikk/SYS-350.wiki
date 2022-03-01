@@ -9,3 +9,5 @@ Welcome to the SYS-350 wiki!
 [[Milestone 4]]
 
 [[Milestone 5]]
+
+[[Milestone 6]]
