@@ -86,3 +86,4 @@ The dashboard will look like this:
 
 ## Reflection
 
+The hardest part of this milestone was setting up the actual machine to run Ubuntu. I started with a different asus machine, and the graphics card was broken//faulty. After installing Ubuntu, the graphics would glitch out and the UI wouldn't work at all. After changing machines, and installing Ubuntu onto that machine, the GUI still didn't work. Devin helped me fix that issue in the CLI, and it worked. There was an issue with that graphics card as well, I think the OS was trying to display a higher resolution than the card could handle. Once all that was resolved, I was able to install Chrome Remote Desktop and access the system remotely, with no graphics or install issues. OpenStack also installed flawlessly and quickly. 
