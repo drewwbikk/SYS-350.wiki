@@ -13,9 +13,8 @@ pip3 install pyvim
 sudo snap install code --classic
 ```
 
-## Setup Github and clone repo
+## Script Files
 
-```
-sudo apt install git
-git clone https://github.com/$USER/$REPO.git
-```
+[vm-utils.py](https://github.com/drewwbikk/SYS-350/commit/5c4debd7a73231f1c04ffa25ab9fe73ca9afc17c)
+
+[vm-utils.json](https://github.com/drewwbikk/SYS-350/blob/main/vm-utils.json)
