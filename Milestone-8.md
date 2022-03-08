@@ -347,7 +347,150 @@ For example, to list all user accounts, navigate to Identity -> Users:
 ![image](https://user-images.githubusercontent.com/70914096/157281858-b7edacf9-1690-482c-b924-8b3af9664ecc.png)
 
 ## 5. Templates
-pass
+
+### Manage images
+
+Images are templates for creating instances. They contain the guest OS and are customized by `cloud-init` during the provisioning process. 
+
+Download [Ubuntu 20.04](https://cloud-images.ubuntu.com/focal/current/focal-server-cloudimg-amd64-disk-kvm.img?_ga=2.210182741.176890916.1646751825-485692617.1646751825) and [Ubuntu 18.04](https://cloud-images.ubuntu.com/bionic/current/bionic-server-cloudimg-amd64.img?_ga=2.247877447.176890916.1646751825-485692617.1646751825) to your workstation.
+
+Use the OpenStack Client to upload the images to Glance:
+
+```
+openstack --insecure image create --disk-format qcow2 --min-disk 8 --min-ram 512 --file ~/Downloads/focal-server-cloudimg-amd64-disk-kvm.img --public 20.04
+```
+
+Output:
+
+```
++------------------+-------------------------------------------------------------------------------------------------------------------------------------------+
+| Field            | Value                                                                                                                                     |
++------------------+-------------------------------------------------------------------------------------------------------------------------------------------+
+| container_format | bare                                                                                                                                      |
+| created_at       | 2022-03-08T16:35:08Z                                                                                                                      |
+| disk_format      | qcow2                                                                                                                                     |
+| file             | /v2/images/f2c89859-b5f7-45c0-910e-7dae05b18ea6/file                                                                                      |
+| id               | f2c89859-b5f7-45c0-910e-7dae05b18ea6                                                                                                      |
+| min_disk         | 8                                                                                                                                         |
+| min_ram          | 512                                                                                                                                       |
+| name             | 20.04                                                                                                                                     |
+| owner            | baa2716d319545cbaf7a64754ffd0b5d                                                                                                          |
+| properties       | os_hidden='False', owner_specified.openstack.md5='', owner_specified.openstack.object='images/20.04', owner_specified.openstack.sha256='' |
+| protected        | False                                                                                                                                     |
+| schema           | /v2/schemas/image                                                                                                                         |
+| status           | queued                                                                                                                                    |
+| tags             |                                                                                                                                           |
+| updated_at       | 2022-03-08T16:35:08Z                                                                                                                      |
+| visibility       | public                                                                                                                                    |
++------------------+-------------------------------------------------------------------------------------------------------------------------------------------+
+```
+
+```
+openstack --insecure image create --disk-format qcow2 --min-disk 8 --min-ram 512 --file ~/Downloads/bionic-server-cloudimg-amd64.img --private 18.04
+```
+
+Output:
+
+```
++------------------+-------------------------------------------------------------------------------------------------------------------------------------------+
+| Field            | Value                                                                                                                                     |
++------------------+-------------------------------------------------------------------------------------------------------------------------------------------+
+| container_format | bare                                                                                                                                      |
+| created_at       | 2022-03-08T16:36:24Z                                                                                                                      |
+| disk_format      | qcow2                                                                                                                                     |
+| file             | /v2/images/f3795f8f-eeee-4fb7-9ade-7e3dc0397ce5/file                                                                                      |
+| id               | f3795f8f-eeee-4fb7-9ade-7e3dc0397ce5                                                                                                      |
+| min_disk         | 8                                                                                                                                         |
+| min_ram          | 512                                                                                                                                       |
+| name             | 18.04                                                                                                                                     |
+| owner            | baa2716d319545cbaf7a64754ffd0b5d                                                                                                          |
+| properties       | os_hidden='False', owner_specified.openstack.md5='', owner_specified.openstack.object='images/18.04', owner_specified.openstack.sha256='' |
+| protected        | False                                                                                                                                     |
+| schema           | /v2/schemas/image                                                                                                                         |
+| status           | queued                                                                                                                                    |
+| tags             |                                                                                                                                           |
+| updated_at       | 2022-03-08T16:36:24Z                                                                                                                      |
+| visibility       | private                                                                                                                                   |
++------------------+-------------------------------------------------------------------------------------------------------------------------------------------+
+```
+
+To list all images, use the following command:
+
+```
+openstack --insecure image list
+```
+
+Sample output:
+
+```
++--------------------------------------+--------+--------+
+| ID                                   | Name   | Status |
++--------------------------------------+--------+--------+
+| f3795f8f-eeee-4fb7-9ade-7e3dc0397ce5 | 18.04  | active |
+| f2c89859-b5f7-45c0-910e-7dae05b18ea6 | 20.04  | active |
+| 18fd0aef-86e0-4d97-82e0-94bcc13fccf5 | cirros | active |
++--------------------------------------+--------+--------+
+```
+
+Manage instances through the dashboard through Admin -> Compute -> Images.
+
+![image](https://user-images.githubusercontent.com/70914096/157283397-57d102d8-b319-4a34-88cb-5ccd43d7912a.png)
+
+### Manage flavors
+
+Flavors are other templates for creating instances in OpenStack. They define the size of virtual resources attached to the instance by default during the provisioning process.
+
+To create a flavor, use the following command:
+
+```
+openstack --insecure flavor create --ram 1024 --disk 10 --vcpus 1 myflavor
+```
+
+Sample output:
+
+```
++----------------------------+--------------------------------------+
+| Field                      | Value                                |
++----------------------------+--------------------------------------+
+| OS-FLV-DISABLED:disabled   | False                                |
+| OS-FLV-EXT-DATA:ephemeral  | 0                                    |
+| description                | None                                 |
+| disk                       | 10                                   |
+| id                         | 6c5bc501-3ff5-4368-ab1f-eed486c022ba |
+| name                       | myflavor                             |
+| os-flavor-access:is_public | True                                 |
+| properties                 |                                      |
+| ram                        | 1024                                 |
+| rxtx_factor                | 1.0                                  |
+| swap                       |                                      |
+| vcpus                      | 1                                    |
++----------------------------+--------------------------------------+
+```
+
+To list all flavors, use the following command:
+
+```
+openstack --insecure flavor list
+```
+
+Sample output:
+
+```
++--------------------------------------+-----------+-------+------+-----------+-------+-----------+
+| ID                                   | Name      |   RAM | Disk | Ephemeral | VCPUs | Is Public |
++--------------------------------------+-----------+-------+------+-----------+-------+-----------+
+| 1                                    | m1.tiny   |   512 |    1 |         0 |     1 | True      |
+| 2                                    | m1.small  |  2048 |   20 |         0 |     1 | True      |
+| 3                                    | m1.medium |  4096 |   20 |         0 |     2 | True      |
+| 4                                    | m1.large  |  8192 |   20 |         0 |     4 | True      |
+| 5                                    | m1.xlarge | 16384 |   20 |         0 |     8 | True      |
+| 6c5bc501-3ff5-4368-ab1f-eed486c022ba | myflavor  |  1024 |   10 |         0 |     1 | True      |
++--------------------------------------+-----------+-------+------+-----------+-------+-----------+
+```
+
+Navigate to Admin -> Compute -> Flavors to manage flavors on the dashboard.
+
+![image](https://user-images.githubusercontent.com/70914096/157283937-5aba3ee1-4902-4277-afa6-4ea01068b144.png)
 
 ## 6. Identities
 
