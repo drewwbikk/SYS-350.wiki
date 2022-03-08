@@ -116,7 +116,169 @@ openstack --insecure server list
 
 ## 3. Services
 
-pass
+### List OpenStack services
+
+To list all registered OpenStack services, execute the following command:
+
+```
+openstack --insecure catalog list
+```
+
+Sample output:
+
+```
++-----------+-----------+----------------------------------------------------------------------------+
+| Name      | Type      | Endpoints                                                                  |
++-----------+-----------+----------------------------------------------------------------------------+
+| placement | placement | microstack                                                                 |
+|           |           |   internal: https://192.168.1.241:8778                                     |
+|           |           | microstack                                                                 |
+|           |           |   public: https://192.168.1.241:8778                                       |
+|           |           | microstack                                                                 |
+|           |           |   admin: https://192.168.1.241:8778                                        |
+|           |           |                                                                            |
+| glance    | image     | microstack                                                                 |
+|           |           |   admin: https://192.168.1.241:9292                                        |
+|           |           | microstack                                                                 |
+|           |           |   public: https://192.168.1.241:9292                                       |
+|           |           | microstack                                                                 |
+|           |           |   internal: https://192.168.1.241:9292                                     |
+|           |           |                                                                            |
+| cinderv2  | volumev2  | microstack                                                                 |
+|           |           |   public: https://192.168.1.241:8776/v2/baa2716d319545cbaf7a64754ffd0b5d   |
+|           |           | microstack                                                                 |
+|           |           |   admin: https://192.168.1.241:8776/v2/baa2716d319545cbaf7a64754ffd0b5d    |
+|           |           | microstack                                                                 |
+|           |           |   internal: https://192.168.1.241:8776/v2/baa2716d319545cbaf7a64754ffd0b5d |
+|           |           |                                                                            |
+| keystone  | identity  | microstack                                                                 |
+|           |           |   public: https://192.168.1.241:5000/v3/                                   |
+|           |           | microstack                                                                 |
+|           |           |   internal: https://192.168.1.241:5000/v3/                                 |
+|           |           | microstack                                                                 |
+|           |           |   admin: https://192.168.1.241:5000/v3/                                    |
+|           |           |                                                                            |
+| neutron   | network   | microstack                                                                 |
+|           |           |   public: https://192.168.1.241:9696                                       |
+|           |           | microstack                                                                 |
+|           |           |   internal: https://192.168.1.241:9696                                     |
+|           |           | microstack                                                                 |
+|           |           |   admin: https://192.168.1.241:9696                                        |
+|           |           |                                                                            |
+| cinderv3  | volumev3  | microstack                                                                 |
+|           |           |   public: https://192.168.1.241:8776/v3/baa2716d319545cbaf7a64754ffd0b5d   |
+|           |           | microstack                                                                 |
+|           |           |   internal: https://192.168.1.241:8776/v3/baa2716d319545cbaf7a64754ffd0b5d |
+|           |           | microstack                                                                 |
+|           |           |   admin: https://192.168.1.241:8776/v3/baa2716d319545cbaf7a64754ffd0b5d    |
+|           |           |                                                                            |
+| nova      | compute   | microstack                                                                 |
+|           |           |   internal: https://192.168.1.241:8774/v2.1                                |
+|           |           | microstack                                                                 |
+|           |           |   admin: https://192.168.1.241:8774/v2.1                                   |
+|           |           | microstack                                                                 |
+|           |           |   public: https://192.168.1.241:8774/v2.1                                  |
+|           |           |                                                                            |
++-----------+-----------+----------------------------------------------------------------------------+
+```
+
+* `internal` provides access for other OpenStack services
+* `admin` provides access for the `admin` project
+* `public` provides access for other projects
+
+### Explore the Keystone service
+
+List all users created by Keystone with the following command:
+
+```
+openstack --insecure user list
+```
+
+Sample output:
+
+```
++----------------------------------+-----------+
+| ID                               | Name      |
++----------------------------------+-----------+
+| 06759a86b2d8428bb6f7ae958224c8b3 | admin     |
+| 833dfc7a63ca4a13a0edfdd61b728731 | placement |
+| 4108fa4e3b2444c0942870e5e6f60d2e | nova      |
+| 45e3dd9497834682aa2b7114133a7884 | neutron   |
+| a5b993f5301f4152a2b36012239226c4 | glance    |
+| 3a20530c18ae41b481187a16c9efff19 | cinder    |
++----------------------------------+-----------+
+```
+
+### Explore the Glance service
+
+List all images uploaded to Glance with the following command:
+
+```
+openstack --insecure image list
+```
+
+Sample output:
+
+```
++--------------------------------------+--------+--------+
+| ID                                   | Name   | Status |
++--------------------------------------+--------+--------+
+| 18fd0aef-86e0-4d97-82e0-94bcc13fccf5 | cirros | active |
++--------------------------------------+--------+--------+
+```
+
+### Explore the Neutron service
+
+List all virtual networks created by Neutron with the following command:
+
+```
+openstack --insecure network list
+```
+
+Sample output:
+
+```
++--------------------------------------+----------+--------------------------------------+
+| ID                                   | Name     | Subnets                              |
++--------------------------------------+----------+--------------------------------------+
+| 56918678-fc71-425d-ab66-1286ae8403c5 | external | 68defc23-74f9-4cc6-aee1-4f0372b83b65 |
+| 6717219c-233b-41cd-baf9-6df94a2fd264 | test     | 52fb9f73-60e9-4aea-9c38-a5b1a225c11f |
++--------------------------------------+----------+--------------------------------------+
+```
+
+### Explore the Nova service
+
+List all hypervisors managed by Nova with the following command:
+
+```
+openstack --insecure hypervisor list
+```
+
+Sample output:
+
+```
++----+---------------------+-----------------+---------------+-------+
+| ID | Hypervisor Hostname | Hypervisor Type | Host IP       | State |
++----+---------------------+-----------------+---------------+-------+
+|  1 | asus4               | QEMU            | 192.168.1.241 | up    |
++----+---------------------+-----------------+---------------+-------+
+```
+
+### Explore the Cinder service
+
+List all volumes created by Cinder with the following command:
+
+```
+openstack --insecure volume list
+```
+
+Sample output:
+
+```
+
+```
+
+(Cinder hasn't created any volumes yet.) 
 
 ## 4. Dashboard
 
