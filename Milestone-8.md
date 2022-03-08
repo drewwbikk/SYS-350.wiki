@@ -282,7 +282,69 @@ Sample output:
 
 ## 4. Dashboard
 
-pass
+### Change admin user password
+
+First, log into the Dashboard at `https://10.20.20.1` with the `admin` user and password. The Dashboard should look like the following:
+
+![image](https://user-images.githubusercontent.com/70914096/157279510-51ef2fe5-9317-468b-8748-c1994bd996e8.png)
+
+Navigate to the settings from the user dropdown in the top right corner; then click Change Password.
+
+![image](https://user-images.githubusercontent.com/70914096/157280598-5013835d-4a55-40ef-9f77-fb53b8160f2f.png)
+
+Once you've changed your password, log into the Dashboard with your new password. You'll also have to log into the OpenStack client with the new password (`source ~/Downloads/admin-openrc.sh`).
+
+### Navigate through the Project menu
+
+The Project menu on the left is grouped into four sections:
+
+* **API Access** provides information about API endpoints of OpenStack services.
+
+* **Compute** provides access to project compute resources, such as instances.
+
+* **Volumes** provides access to project storage resources, such as persistent block storage volumes.
+
+* **Network** provides access to project network resources, such as virtual networks.
+
+For example, to list all running instances inside of the `admin` project, navigate to Project -> Compute -> Instances:
+
+![image](https://user-images.githubusercontent.com/70914096/157281365-c266ed26-4b19-4182-9912-b805ff884704.png)
+
+### Navigate through the Admin menu
+
+The Admin menu on the left is grouped into five sections:
+
+* **Overview** displays usage metrics across all projects.
+
+* **Compute** provides access to global compute resources, such as hypervisors.
+
+* **Volume** provides access to global storage resources, such as volume types.
+
+* **Network** provides access to global network resources, such as RBAC policies.
+
+* **System** provides access to global settings, such as quotas.
+
+For example, to list all hypervisors, navigate to Admin -> Compute -> Hypervisors:
+
+![image](https://user-images.githubusercontent.com/70914096/157281688-079aedf1-65f4-4c6b-97bd-34c85f9455d0.png)
+
+### Navigate through the Identity menu
+
+The Identity menu on the left is grouped into five sections:
+
+* **Projects** provides access to project accounts.
+
+* **Users** provides access to user accounts.
+
+* **Groups** provides access to user groups.
+
+* **Roles** provides access to user roles.
+
+* **Application Credentials** provides access to application credentials.
+
+For example, to list all user accounts, navigate to Identity -> Users:
+
+![image](https://user-images.githubusercontent.com/70914096/157281858-b7edacf9-1690-482c-b924-8b3af9664ecc.png)
 
 ## 5. Templates
 pass
