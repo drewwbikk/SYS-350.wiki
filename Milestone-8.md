@@ -494,7 +494,215 @@ Navigate to Admin -> Compute -> Flavors to manage flavors on the dashboard.
 
 ## 6. Identities
 
-pass
+### Manage domains
+
+To create a new domain, use the following command:
+
+```
+openstack --insecure domain create --description "My domain" mydomain
+```
+
+To list all domains, use the following command:
+
+```
+openstack --insecure domain list
+```
+
+Sample output:
+
+```
++----------------------------------+----------+---------+--------------------+
+| ID                               | Name     | Enabled | Description        |
++----------------------------------+----------+---------+--------------------+
+| 943314d05bfc4810834271fb1e50f483 | mydomain | True    | My domain          |
+| default                          | Default  | True    | The default domain |
++----------------------------------+----------+---------+--------------------+
+```
+
+To create the admin user and manage its identities, use the following commands:
+
+```
+openstack --insecure user create --domain mydomain --password admin admin
+openstack --insecure role add --domain mydomain --user-domain mydomain --user admin admin
+```
+
+Multi-domain support is disabled by default. Enable it with the following commands:
+
+```
+sudo bash -c 'cat > /var/snap/microstack/common/etc/horizon/local_settings.d/_10_enable_multidomain_support.py' << EOF
+OPENSTACK_KEYSTONE_MULTIDOMAIN_SUPPORT = True
+EOF
+sudo snap restart microstack.horizon-uwsgi
+```
+
+Log into the dashboard with `admin` and `mydomain` (password is `admin`). You will receive some errors since no projects have been created yet. Ignore those. 
+
+### Manage roles
+
+To create the member role, use the following command:
+
+```
+openstack --insecure role create _member_
+```
+
+To list all roles, use the following command:
+
+```
+openstack --insecure role list
+```
+
+Sample output:
+
+```
++----------------------------------+----------+
+| ID                               | Name     |
++----------------------------------+----------+
+| 0e815c1f12fd48e790b91b18126d55de | admin    |
+| 379ab3c26400407f88022dd8c9e915c9 | reader   |
+| 4d445af188d74175ace7b4fab04adaa5 | member   |
+| b57987309fe947cd8ae554823058c5f3 | _member_ |
++----------------------------------+----------+
+```
+
+To manage roles through the dashboard, navigate to Identity -> Roles. 
+
+![image](https://user-images.githubusercontent.com/70914096/157286178-6100c807-3a9c-42a6-bdde-b41c06a37836.png)
+
+### Manage projects
+
+To create a project, use the following command:
+
+```
+openstack --insecure project create --domain mydomain myproject
+```
+
+To list all projects, use the following command:
+
+```
+openstack --insecure project list --domain mydomain
+```
+
+Sample output:
+
+```
++----------------------------------+-----------+
+| ID                               | Name      |
++----------------------------------+-----------+
+| 96f2ab52bdbd4fe380499873faa4c513 | myproject |
++----------------------------------+-----------+
+```
+
+Manage projects through the dashboard by navigating to Identity -> Projects.
+
+![image](https://user-images.githubusercontent.com/70914096/157286668-2dc3d91d-8b12-492e-94ed-9d7a08dd2abb.png)
+
+### Manage users and groups
+
+To create a user, use the following command:
+
+```
+openstack --insecure user create --domain mydomain --password mypassword myuser
+```
+
+To list all users, use the following command:
+
+```
+openstack --insecure user list --domain mydomain
+```
+
+Sample output:
+
+```
++----------------------------------+--------+
+| ID                               | Name   |
++----------------------------------+--------+
+| 2669ce1ba188486cb098d89a3bd47f2d | admin  |
+| 45cc2363bb2c49a68067f1b417018b4b | myuser |
++----------------------------------+--------+
+```
+
+To create a group, use the following command:
+
+```
+openstack --insecure group create --domain mydomain mygroup
+```
+
+To list all groups, use the following command:
+
+```
+openstack --insecure group list --domain mydomain
+```
+
+Sample output:
+
+```
++----------------------------------+---------+
+| ID                               | Name    |
++----------------------------------+---------+
+| 4391514c8bb14e1e9dcaaab74af66a13 | mygroup |
++----------------------------------+---------+
+```
+
+To manage users and groups through the dashboard, navigate to Identity -> Users and Identity -> Groups.
+
+![image](https://user-images.githubusercontent.com/70914096/157287220-503ae244-43c9-4859-af32-1e607da576aa.png)
+
+![image](https://user-images.githubusercontent.com/70914096/157287257-8445549a-9744-40e0-b17c-b4385d2299d3.png)
+
+### Manage membership and assignments
+
+To add a user to a group, use the following command:
+
+```
+openstack --insecure group add user --group-domain mydomain --user-domain mydomain mygroup myuser
+```
+
+To assign a role to a group, use the following command:
+
+```
+openstack --insecure role add --project myproject --project-domain mydomain --group mygroup member
+```
+
+To manage memberships through the dashboard, navigate to Identity -> Groups, and click Manage Members.
+
+![image](https://user-images.githubusercontent.com/70914096/157287694-68bf60ff-b371-46cc-9ae8-2b00e6756e82.png)
+
+To manage assignments through the dashboard, navigate to Identity -> Projects. Then, under Actions, click Manage Members.
+
+![image](https://user-images.githubusercontent.com/70914096/157287830-cedc05ca-e28a-431a-a3ac-cd9b760a5361.png)
+
+### Finish setting up admin user
+
+To assign roles, use the following commands:
+
+```
+openstack --insecure role add --project myproject --project-domain mydomain --user admin --user-domain mydomain member
+openstack --insecure role add --project myproject --project-domain mydomain --user admin --user-domain mydomain admin
+```
+
+Log out and in to the dashboard. You are now able to see the Project tab in the menu. Download the OpenStack RC file.
+
+Change the name of the file:
+
+```
+mv ~/Downloads/myproject-openrc.sh ~/Downloads/admin-openrc.sh
+```
+
+To set up the OpenStack client, open a new terminal window, and execute the following command:
+
+```
+source ~/Downloads/admin-openrc.sh
+```
+
+You can now use the OpenStack client to interact with the cloud as `admin` from `mydomain`.
+
+For example, list all launched instances:
+
+```
+openstack --insecure server list
+```
+
+There should be no output, since there are no launched instances.
 
 ## 7. Multi-tenancy
 
