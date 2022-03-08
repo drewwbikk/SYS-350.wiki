@@ -706,12 +706,101 @@ There should be no output, since there are no launched instances.
 
 ## 7. Multi-tenancy
 
-pass
+### Enable multi-tenancy
+
+Enabling multi-tenancy usually involves creating multiple domains and assigning one domain for every organization. Inside of those domains, multiple projects can be created to further limit cloud resources. Every domain can also have its own admin and regular user accounts, and roles can be assigned according to the organization.
+
+### Switch to the user account
+
+Log into the dashboard using `mydomain`, `myuser`, and `mypassword`. Download the Opnstack RC file.
+
+Open a new terminal window and setup the OpenStack client:
+
+```
+source ~/Downloads/myproject-openrc.sh
+```
+
+You can now use the OpenStack client to interact with the cloud as `myuser`.
+
+### Manage global resources
+
+Some resources are global, meaning they are shared across all projects and domains. 
+
+For example, to list all images, execute the following command:
+
+```
+openstack --insecure image list
+```
+
+Sample output:
+
+```
++--------------------------------------+--------+--------+
+| ID                                   | Name   | Status |
++--------------------------------------+--------+--------+
+| f2c89859-b5f7-45c0-910e-7dae05b18ea6 | 20.04  | active |
+| 18fd0aef-86e0-4d97-82e0-94bcc13fccf5 | cirros | active |
++--------------------------------------+--------+--------+
+```
+
+### Manage tenant resources
+
+`myuser` can now start creating tenant resources inside `myproject`. 
+
+To create a key pair, use the following command:
+
+```
+openstack --insecure keypair create --private-key ~/Downloads/mykeypair.pem --type ssh mykeypair
+```
+
+To list all key pairs, execute the following command:
+
+```
+openstack --insecure keypair list
+```
+
+Sample output:
+
+```
++-----------+-------------------------------------------------+------+
+| Name      | Fingerprint                                     | Type |
++-----------+-------------------------------------------------+------+
+| mykeypair | 41:c9:a0:ed:84:07:2a:2b:b9:08:69:5f:d4:f4:99:e7 | ssh  |
++-----------+-------------------------------------------------+------+
+```
+
+To manage key pairs in the dashboard, navigate to Project -> Compute -> Key Pairs.
+
+![image](https://user-images.githubusercontent.com/70914096/157290929-290d5dbd-6eb6-4570-8f2e-6a52510e7fee.png)
 
 ## 8. Network
 
-pass
+### Credentials
+
+### Display network topology
+
+### Manage networks and subnets
+
+### Manage routers
+
+### Manage floating IPs
+
+### Manage security groups
 
 ## 9. Instances
+
+### Credentials
+
+### Launch instances
+
+### Associate floating IP
+
+### Attach security group
+
+### Access instances
+
+### Delete instances
+
+## 12. Teardown
 
 pass
