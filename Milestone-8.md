@@ -1,3 +1,10 @@
+## How to Restart GUI Process
+
+```
+sudo systemctl restart snap.microstack.horizon-uwsgi 
+sudo systemctl restart snap.microstack.*
+```
+
 ## 2. Components
 
 ### Using the CLI
@@ -775,32 +782,314 @@ To manage key pairs in the dashboard, navigate to Project -> Compute -> Key Pair
 
 ## 8. Network
 
-### Credentials
-
 ### Display network topology
+
+* **Networks** are overlay networks created on top of the physical network based on the underlying SDN platform.
+
+* **Subnets** provide IP addressing services inside of virtual networks, including the gateway, static routes, DHCP and DNS.
+
+* **Routers** connect subnets, enabling inter-tenant communication and access to networks external to OpenStack, including Internet.
+
+* **Floating IPs** enable access to instances from networks external to OpenStack through the NAT mechanism.
+
+* **Security Groups** are an implementation of network access control lists (ACLs), which can be used to limit access from/to instances.
+
+To display network topology, navigate to Project -> Network -> Network Topology:
+
+![image](https://user-images.githubusercontent.com/70914096/159502187-5b82ff96-854d-4e71-b168-12d3022ac446.png)
 
 ### Manage networks and subnets
 
+To create a network, execute the following command:
+
+```
+openstack --insecure network create mynetwork
+```
+
+To list all networks, execute the following command:
+
+```
+openstack --insecure network list
+```
+
+Sample output:
+
+```
++--------------------------------------+-----------+--------------------------------------+
+| ID                                   | Name      | Subnets                              |
++--------------------------------------+-----------+--------------------------------------+
+| 28d89cbf-36de-44ae-bdfa-fd1505b5bef0 | mynetwork |                                      |
+| 56918678-fc71-425d-ab66-1286ae8403c5 | external  | 68defc23-74f9-4cc6-aee1-4f0372b83b65 |
++--------------------------------------+-----------+--------------------------------------+
+```
+
+To create a subnet, execute the following command:
+
+```
+openstack --insecure subnet create --network mynetwork --subnet-range 192.168.0.0/24 --allocation-pool start=192.168.0.101,end=192.168.0.200 --dns-nameserver 8.8.8.8 mysubnet
+```
+
+To list all subnets, execute the following command:
+
+```
+openstack --insecure subnet list
+```
+
+Sample output:
+
+```
++--------------------------------------+----------+--------------------------------------+----------------+
+| ID                                   | Name     | Network                              | Subnet         |
++--------------------------------------+----------+--------------------------------------+----------------+
+| 0fdbc916-b291-408b-abe4-f262ca431bf3 | mysubnet | 28d89cbf-36de-44ae-bdfa-fd1505b5bef0 | 192.168.0.0/24 |
++--------------------------------------+----------+--------------------------------------+----------------+
+```
+
+To do these through the Dashboard, navigate to Project -> Network -> Networks, and use the Create Network button, and then create the network and subnet. 
+
 ### Manage routers
+
+To create the router, execute the following command:
+
+```
+openstack --insecure router create myrouter
+```
+
+To list all routers, execute the following command:
+
+```
+openstack --insecure router list
+```
+
+Sample output:
+
+```
++--------------------------------------+----------+--------+-------+----------------------------------+
+| ID                                   | Name     | Status | State | Project                          |
++--------------------------------------+----------+--------+-------+----------------------------------+
+| 70bc1047-3198-4558-8e79-cf314dbfcb36 | myrouter | ACTIVE | UP    | 96f2ab52bdbd4fe380499873faa4c513 |
++--------------------------------------+----------+--------+-------+----------------------------------+
+```
+
+To set the _external_ network as a gateway for the router, execute the following command:
+
+```
+openstack --insecure router set --external-gateway external myrouter
+```
+
+To attach the router to the _mysubnet_ subnet, execute the following command:
+
+```
+openstack --insecure router add subnet myrouter mysubnet
+```
+
+To manage routers through the dashboard, navigate to Project -> Network -> Routers. 
 
 ### Manage floating IPs
 
+
+To allocate a floating IP, execute the following command:
+
+```
+openstack --insecure floating ip create external
+```
+
+To list all floating IPs, execute the following command:
+
+```
+openstack --insecure floating ip list
+```
+
+Sample output:
+
+```
++--------------------------------------+---------------------+------------------+------+--------------------------------------+----------------------------------+
+| ID                                   | Floating IP Address | Fixed IP Address | Port | Floating Network                     | Project                          |
++--------------------------------------+---------------------+------------------+------+--------------------------------------+----------------------------------+
+| 014b1159-dd10-4673-9f76-3c07e3a07aaf | 10.20.20.65         | None             | None | 56918678-fc71-425d-ab66-1286ae8403c5 | 96f2ab52bdbd4fe380499873faa4c513 |
++--------------------------------------+---------------------+------------------+------+--------------------------------------+----------------------------------+
+```
+
+To manage floating IPs through the dashboard, navigate to Project -> Network -> Floating IPs.
+
 ### Manage security groups
+
+To create a security group, execute the following command:
+
+```
+openstack --insecure security group create mysecuritygroup
+```
+
+To list all security groups, execute the following command:
+
+```
+openstack --insecure security group list
+```
+
+Sample output:
+
+```
++--------------------------------------+-----------------+------------------------+----------------------------------+------+
+| ID                                   | Name            | Description            | Project                          | Tags |
++--------------------------------------+-----------------+------------------------+----------------------------------+------+
+| 2e4f55ec-d914-4a32-96d4-5838ae01c704 | default         | Default security group | 96f2ab52bdbd4fe380499873faa4c513 | []   |
+| ba7a7190-502e-4d68-9c9c-c20c1194d7ff | mysecuritygroup | mysecuritygroup        | 96f2ab52bdbd4fe380499873faa4c513 | []   |
++--------------------------------------+-----------------+------------------------+----------------------------------+------+
+```
+
+To add the rule to the security group, execute the following command:
+
+```
+openstack --insecure security group rule create --remote-ip 0.0.0.0/0 --dst-port 22:22 --protocol tcp --ingress mysecuritygroup
+```
+
+To list all rules in the security group, execute the following command:
+
+```
+openstack --insecure security group rule list mysecuritygroup
+```
+
+Sample output:
+
+```
++--------------------------------------+-------------+-----------+-----------+------------+-----------+-----------------------+----------------------+
+| ID                                   | IP Protocol | Ethertype | IP Range  | Port Range | Direction | Remote Security Group | Remote Address Group |
++--------------------------------------+-------------+-----------+-----------+------------+-----------+-----------------------+----------------------+
+| 37972e96-0bdd-4eff-98b7-6ed758d42e2f | None        | IPv4      | 0.0.0.0/0 |            | egress    | None                  | None                 |
+| 912afa8d-cc59-41aa-9834-a00f3e134b35 | None        | IPv6      | ::/0      |            | egress    | None                  | None                 |
+| bfd58e6b-cb81-4e1a-926a-d4dbf50954d9 | tcp         | IPv4      | 0.0.0.0/0 | 22:22      | ingress   | None                  | None                 |
++--------------------------------------+-------------+-----------+-----------+------------+-----------+-----------------------+----------------------+
+```
+
+To manage security groups through the dashboard, navigate to Project -> Network -> Security Groups.
 
 ## 9. Instances
 
-### Credentials
-
 ### Launch instances
+
+To launch instances, execute the following command:
+
+```
+openstack --insecure server create --flavor myflavor --image 20.04 --network mynetwork --key-name mykeypair --min 2 --max 2 myinstance
+```
+
+To list all instances, execute the following command:
+
+```
+openstack --insecure server list
+```
+
+Sample output:
+
+```
++--------------------------------------+--------------+--------+----------+-------+----------+
+| ID                                   | Name         | Status | Networks | Image | Flavor   |
++--------------------------------------+--------------+--------+----------+-------+----------+
+| 917729bd-d706-445b-aef3-4e5650e47232 | myinstance-2 | BUILD  |          | 20.04 | myflavor |
+| b45ec41c-bc00-4b45-904b-2c120bc1c8b5 | myinstance-1 | BUILD  |          | 20.04 | myflavor |
++--------------------------------------+--------------+--------+----------+-------+----------+
+```
+
+To launch instances through the dashboard, navigate to Project -> Compute -> Instances.
 
 ### Associate floating IP
 
+To associate a floating IP, execute the following commands:
+
+```
+IP=$(openstack --insecure floating ip list | tail -n 2 | head -n 1 | awk '{print $4}')
+openstack --insecure server add floating ip myinstance-1 $IP
+```
+
+To associate floating IPs through the dashboard, navigate to Project -> Compute -> Instances. Then, under the Actions column beside an instance, select Associate Floating IP.
+
 ### Attach security group
+
+#### Steps to SSH:
+
+Narrow perms of pem file:
+
+```
+chmod 0400 /home/andrew/Downloads/mykeypair.pem
+```
+
+To attempt SSH, execute the following commands:
+
+```
+IP=$(openstack --insecure floating ip list | tail -n 2 | head -n 1 | awk '{print $4}')
+ssh -i ~/Downloads/mykeypair.pem -o StrictHostKeyChecking=no ubuntu@$IP
+```
+
+It will fail because the default security group does not allow SSH.
+
+To attach a security group, execute the following command:
+
+```
+openstack --insecure server add security group myinstance-1 mysecuritygroup
+```
+
+To attach it through the dashboard, navigate to Project -> Compute -> Instances. Then, under Actions, select Edit Security Groups.
 
 ### Access instances
 
+SSH using the following commands:
+
+```
+IP=$(openstack --insecure floating ip list | tail -n 2 | head -n 1 | awk '{print $4}')
+ssh -i ~/Downloads/mykeypair.pem -o StrictHostKeyChecking=no ubuntu@$IP
+```
+
+This SSH should be successful.
+
 ### Delete instances
+
+To delete an instance, execute the following command:
+
+```
+openstack --insecure server delete myinstance-2
+```
+
+To delete instances through the dashboard, navigate to Project -> Compute -> Instances. Then, under Actions, select Delete Instance. 
 
 ## 12. Teardown
 
-pass
+### Stop and Start MicroStack
+
+To stop MicroStack, execute the following command:
+
+```
+sudo snap stop microstack
+```
+
+To start MicroStack, execute the following command:
+
+```
+sudo snap start microstack
+```
+
+### Disable and enable MicroStack
+
+To disable MicroStack, execute the following command: 
+
+```
+sudo snap disable MicroStack
+```
+
+To enable MicroStack, execute the following command:
+
+```
+sudo snap enable MicroStack
+```
+
+### Uninstall MicroStack
+
+To uninstall MicroStack, execute the following commands:
+
+```
+sudo snap stop microstack
+sudo snap remove --purge microstack
+sudo snap remove --purge openstackclients
+rm -rf ~/snap/microstack/
+rm -rf ~/snap/openstackclients/
+sudo reboot
+```
