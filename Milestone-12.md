@@ -39,3 +39,71 @@ Here, you can see sonofubuntu running as well as the attribute differences of th
 
 ## Automation
 
+Automation of Hyper-V can be achieved via PowerShell. Use the following command to show all of the commands in the Hyper-V module:
+
+```powershell
+Get-Command -Module hyper-v | Out-GridView
+```
+
+Here are some commands for basic VM operations:
+
+#### Stop a VM
+
+```powershell
+Stop-VM -Name <virtual machine name>
+```
+
+Ex:
+
+```powershell
+Stop-VM -Name "sonofubuntu"
+```
+
+#### Take a Checkpoint
+
+```powershell
+Get-VM -Name <VM Name> | Checkpoint-VM -SnapshotName <name for snapshot>
+```
+
+Ex:
+
+```powershell
+Get-VM -Name "sonofubuntu" | Checkpoint-VM -SnapshotName "snapshot1"
+```
+
+#### Start a VM
+
+```powershell
+Start-VM -Name <virtual machine name>
+```
+
+Ex:
+
+```powershell
+Start-VM -Name "sonofubuntu"
+```
+
+#### Switch a VM Network adapter
+
+```powershell
+Get-VMNetworkAdapter -VMName <virtual machine name> | Connect-VMNetworkAdapter -SwitchName <switch name>
+```
+
+Ex:
+
+```powershell
+Get-VMNetworkAdapter -VMName "sonofubuntu" | Connect-VMNetworkAdapter -SwitchName "LAN-Internal"
+```
+
+### Automated linked-clone creation
+
+First, let's create a new Base VM using a CentOS 7 ISO. 
+
+![image](https://user-images.githubusercontent.com/70914096/167206253-5c73f68a-fe4d-4165-87d3-40ebdb1b3038.png)
+
+From here, we'll use PowerShell to create the checkpoint and create the linked-clone. 
+
+```powershell
+Get-VM -Name "centos7-base" | Checkpoint-VM -SnapshotName "base"
+
+```
