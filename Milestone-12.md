@@ -105,5 +105,5 @@ From here, we'll use PowerShell to create the checkpoint and create the linked-c
 
 ```powershell
 Get-VM -Name "centos7-base" | Checkpoint-VM -SnapshotName "base"
-
+Set-ItemProperty -Path F:\VMs\centos7-base.vhdx -Name IsReadOnly -Value $true
 ```
