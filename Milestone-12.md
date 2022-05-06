@@ -1,0 +1,41 @@
+## Parent disk
+
+Create an ubuntu-21.10-base virtual machine and prepare it for cloning.  
+* VM Generation: 1
+* Network: HyperV-WAN
+* At least 2GiB ram
+
+Reboot the VM (eject the ISO) and download and run [this script](https://github.com/gmcyber/480share/blob/master/hyperv-ubuntu-sealer.sh) with sudo.
+
+Then, power off the VM and create a checkpoint.
+
+![image](https://user-images.githubusercontent.com/70914096/167198547-5a3369f3-2e15-40de-8c73-d533aafa79c4.png)
+
+Experiment with the VM by powering it on, creating a file on the desktop, and then restoring the checkpoint. When the VM powers back on, the file should be gone. 
+
+Find the VHDX file for the ubuntu in your VMs folder, and give it Read-only permissions.
+
+![image](https://user-images.githubusercontent.com/70914096/167199634-a2688b02-e14b-439b-b8b1-0da237d59e0a.png)
+
+## Child disk
+
+In the Hyper-V Manager, select New -> Hard Disk...
+
+Select VHDX format. Select Differencing type. 
+
+![image](https://user-images.githubusercontent.com/70914096/167200883-e719060a-304b-4e7b-83e4-03cebf1e2a5d.png)
+
+![image](https://user-images.githubusercontent.com/70914096/167200959-93977aee-10d9-4ad0-b8d3-2699ec462a26.png)
+
+Finish. 
+
+Then, create a new vm called sonofubuntu that uses the difference disk.
+
+![image](https://user-images.githubusercontent.com/70914096/167201203-ed4cd845-90a3-4d69-8b0c-35c1e2d7257e.png)
+
+Here, you can see sonofubuntu running as well as the attribute differences of the VHDX file.
+
+![image](https://user-images.githubusercontent.com/70914096/167201530-6b476d9a-2d52-4611-a073-07dd98f64084.png)
+
+## Automation
+
