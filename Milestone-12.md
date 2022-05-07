@@ -106,4 +106,15 @@ From here, we'll use PowerShell to create the checkpoint and create the linked-c
 ```powershell
 Get-VM -Name "centos7-base" | Checkpoint-VM -SnapshotName "base"
 Set-ItemProperty -Path F:\VMs\centos7-base.vhdx -Name IsReadOnly -Value $true
+NewItem -Path "F:\VMs\" -Name "sonofcentos" -ItemType "directory" # Optional to create directory first. Next command will automatically create dir if it doesn't exist.
+New-VHD -ParentPath F:\VMs\centos7-base.vhdx -Path F:\VMs\sonofcentos\sonofcentos.vhdx -Differencing
+New-VM -Name "sonofcentos" -MemoryStartupBytes 2GB -VHDPath F:\VMs\sonofcentos\sonofcentos.vhdx -Generation 1 -SwitchName HyperV-WAN
 ```
+
+You should see in the virtual hard disk properties that the disk is a differencing type with the parent drive being the centos parent.
+
+![image](https://user-images.githubusercontent.com/70914096/167237514-6fed85d7-1ae0-488a-acfe-9b60735321a0.png)
+
+## Reflection
+
+Personally, I thought that automation in PowerShell was much easier and more straightforward than it was with vSphere and using pyvmomi. I already enjoy PowerShell as a scripting language, and having that knowledge already helped make figuring out how to build commands much easier. Documentation for PowerShell and Hyper-V is also much more detailed, and commands are all centralized in one module.
